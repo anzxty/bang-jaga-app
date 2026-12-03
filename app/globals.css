@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Always reserve the scrollbar's space, so switching between short and long pages
+   doesn't shift the layout sideways. Same for panels that scroll on their own. */
+html,
+.overflow-y-auto {
+  scrollbar-gutter: stable;
+}
+/* Pages that fit the screen exactly (Sell on tablet/desktop) never scroll the window,
+   so they don't need the reserved strip. */
+@media (min-width: 768px) {
+  html[data-fit-screen] {
+    scrollbar-gutter: auto;
+  }
+}
+
+html,
+body {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Every interactive control shows the 2px focus ring on keyboard focus. */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars on horizontal chip rows while keeping them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
